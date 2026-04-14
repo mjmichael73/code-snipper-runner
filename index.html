@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-language Snippet Runner</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Code Snippet Runner</h1>
+            <p class="subtitle">Run code directly in your browser - no installation needed!</p>
+        </header>
+
+        <div class="editor-section">
+            <div class="toolbar">
+                <div class="language-selector">
+                    <label for="language">Language:</label>
+                    <select id="language">
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <!-- Future languages -->
+                        <option value="rust" disabled>Rust (Coming Soon)</option>
+                        <option value="go" disabled>Go (Coming Soon)</option>
+                    </select>
+                </div>
+                
+                <div class="actions">
+                    <button id="runBtn" class="btn btn-primary">
+                        <span class="btn-icon">▶</span> Run Code
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🗑️</span> Clear
+                    </button>
+                    <button id="shareBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🔗</span> Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="editor-container">
+                <div class="line-numbers" id="lineNumbers"></div>
+                <textarea 
+                    id="codeEditor" 
+                    class="code-editor" 
+                    placeholder="Write your code here..."
+                    spellcheck="false"
+                ># Python Example
+print("Hello, World!")
+
+# Try some calculations
+result = sum(range(1, 11))
+print(f"Sum of 1-10: {result}")
+
+# List comprehension
+squares = [x**2 for x in range(5)]
+print(f"Squares: {squares}")
+</textarea>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <div class="output-header">
+                <h3>Output</h3>
+                <div class="status" id="status">Ready</div>
+            </div>
+            <pre id="output" class="output-content">Click "Run Code" to see output...</pre>
+        </div>
+
+        <div class="examples-section">
+            <h3>📚 Example Snippets</h3>
+            <div class="examples-grid">
+                <button class="example-card" data-lang="python" data-code="# List Operations
+numbers = [1, 2, 3, 4, 5]
+doubled = [n * 2 for n in numbers]
+print(f'Original: {numbers}')
+print(f'Doubled: {doubled}')
+print(f'Sum: {sum(doubled)}')">
+                    <div class="example-title">List Operations</div>
+                    <div class="example-desc">Working with Python lists</div>
+                </button>
+
+                <button class="example-card" data-lang="python" data-code="# Fibonacci Sequence
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        print(a, end=' ')
+        a, b = b, a + b
+    print()
+
+fibonacci(10)">
+                    <div class="example-title">Fibonacci</div>
+                    <div class="example-desc">Generate Fibonacci numbers</div>
+                </button>
+
+                <button class="example-card" data-lang="python" data-code="# Dictionary Magic
+person = {
+    'name': 'Alice',
+    'age': 30,
+    'skills': ['Python', 'JavaScript', 'Rust']
+}
+
+for key, value in person.items():
+    print(f'{key}: {value}')">
+                    <div class="example-title">Dictionaries</div>
+                    <div class="example-desc">Working with dictionaries</div>
+                </button>
+
+                <button class="example-card" data-lang="javascript" data-code="// Array Methods
+const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(n => n * 2);
+const sum = doubled.reduce((a, b) => a + b, 0);
+
+console.log('Original:', numbers);
+console.log('Doubled:', doubled);
+console.log('Sum:', sum);">
+                    <div class="example-title">Array Methods</div>
+                    <div class="example-desc">JavaScript array operations</div>
+                </button>
+
+                <button class="example-card" data-lang="python" data-code="# Class Example
+class Calculator:
+    def __init__(self, name):
+        self.name = name
+    
+    def add(self, a, b):
+        return a + b
+    
+    def multiply(self, a, b):
+        return a * b
+
+calc = Calculator('MyCalc')
+print(f'{calc.name}: 5 + 3 = {calc.add(5, 3)}')
+print(f'{calc.name}: 5 × 3 = {calc.multiply(5, 3)}')">
+                    <div class="example-title">Classes</div>
+                    <div class="example-desc">Object-oriented Python</div>
+                </button>
+
+                <button class="example-card" data-lang="javascript" data-code="// Promise Example
+async function fetchData() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve('Data loaded!');
+        }, 1000);
+    });
+}
+
+console.log('Fetching data...');
+fetchData().then(data => {
+    console.log(data);
+});
+console.log('Request sent!');">
+                    <div class="example-title">Async/Await</div>
+                    <div class="example-desc">Asynchronous JavaScript</div>
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ using WebAssembly • <a href="https://github.com/yourusername/snippet-runner" target="_blank">View on GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
